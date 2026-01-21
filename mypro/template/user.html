@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User</title>
+    <style>
+        body{
+        font-family: arial;
+        background-color: #f8f8f8;
+        }
+        table{
+        border-collapse:collapse;
+        width:80%;
+        margin:50px auto;
+        background: white;
+        }
+        th,td{
+        background-color: #eee;
+        }
+        a .button{
+                background-color: #4caf50;
+                color: white;
+                padding: 6px 12px;
+                text-decoration: none;
+                border-radius: 5px;
+            }
+        a .delete{
+                background-color: red;
+            }
+    </style>
+</head>
+<body style="font-family: arial;
+        background-color: #f8f8f8;">
+<h2 style="text-align:center;">Registered Users</h2>
+<table style="border-collapse:collapse;
+        width:80%;
+        margin:50px auto;
+        background: white;" border="1">
+    <tr>
+        <th style="background-color: #eee;">Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td>
+            <a class="button" href="{% url 'edit_user' user.id %}" style="background-color: #4caf50;
+                color: white;
+                padding: 6px 12px;
+                text-decoration: none;
+                border-radius: 5px;">Edit</a>
+            <a class="button" href="{% url 'delete_user' user.id %}" onclick="return confirm('Delete This User ? ');" style="background-color: red;padding:7px;color:black;text-decoration:none;">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No Users Found</td>
+    </tr>
+    {% endfor %}
+</table>
+<div style="text-align:center;">
+    <a href="{% url 'register' %}" style="color:black;text-decoration:none;background-color:wheat;padding:10px;">Add New Items</a>
+</div>
+</body>
+</html>
